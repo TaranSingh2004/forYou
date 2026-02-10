@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine 💖</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* FLOATING HEARTS */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* FIRST SCREEN */
+.start {
+  text-align: center;
+  color: white;
+}
+
+.start h1 {
+  font-size: 2.6rem;
+  margin-bottom: 25px;
+}
+
+.open-btn {
+  padding: 16px 45px;
+  font-size: 1.3rem;
+  border: none;
+  border-radius: 50px;
+  background: white;
+  color: #ff4d6d;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+
+.open-btn:hover {
+  transform: scale(1.1);
+}
+
+/* BIGGER CARD */
+.card {
+  display: none;
+  background: white;
+  width: 95%;
+  max-width: 500px;   /* BIGGER */
+  min-height: 380px;  /* MORE SPACE */
+  padding: 40px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+  position: relative;
+}
+
+.card h2 {
+  color: #ff4d6d;
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+}
+
+/* BUTTON AREA */
+.buttons {
+  margin-top: 30px;
+  position: relative;
+  height: 140px; /* LOT OF SPACE TO RUN */
+}
+
+/* YES BUTTON */
+.yes-btn {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 14px 35px;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* SMALL FIXED NO BUTTON */
+.no-btn {
+  width: 60px;
+  height: 35px;
+  font-size: 0.8rem;
+  background: #ddd;
+  color: black;
+  border: none;
+  border-radius: 20px;
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  cursor: pointer;
+}
+
+/* AFTER YES */
+.after-yes {
+  display: none;
+  margin-top: 25px;
+}
+
+.after-yes h3 {
+  color: #ff4d6d;
+  margin-bottom: 10px;
+}
+
+.gallery {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.gallery img {
+  width: 95px;
+  height: 95px;
+  border-radius: 18px;
+  object-fit: cover;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="song.m4r" type="audio/mpeg">
+</audio>
+
+
+<!-- START PAGE -->
+<div class="start" id="start">
+  <h1>💌 Hey Simran 💌</h1>
+  <button class="open-btn" onclick="openLove()">Open My Heart ❤️</button>
+</div>
+
+<!-- VALENTINE CARD -->
+<div class="card" id="card">
+  <h2>Will you be my Valentine? 💖</h2>
+
+  <div class="buttons">
+    <button class="yes-btn" onclick="yesClicked()">YES 💕</button>
+    <button class="no-btn" id="noBtn">NO</button>
+  </div>
+
+  <div class="after-yes" id="afterYes">
+    <h3>You said YES 🥹❤️</h3>
+    <p>I love u More and more Simran 💘</p>
+
+    <div class="gallery">
+      <img height="50px" src="photo1.jpeg">
+      <img height="50px" src="photo2.jpeg">
+    </div>
+  </div>
+</div>
+
+<script>
+function openLove() {
+  document.getElementById("start").style.display = "none";
+  document.getElementById("card").style.display = "block";
+  document.getElementById("music").play();
+}
+
+// NO BUTTON RUNS AWAY
+const noBtn = document.getElementById("noBtn");
+
+function moveNo() {
+  const card = document.getElementById("card");
+  const maxX = card.clientWidth - noBtn.offsetWidth - 20;
+  const maxY = card.clientHeight - noBtn.offsetHeight - 20;
+
+  noBtn.style.left = Math.random() * maxX + "px";
+  noBtn.style.top = Math.random() * maxY + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+// YES CLICK
+function yesClicked() {
+  document.querySelector(".buttons").style.display = "none";
+  document.getElementById("afterYes").style.display = "block";
+}
+
+// FLOATING HEARTS
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 400);
+</script>
+
+</body>
+</html>
